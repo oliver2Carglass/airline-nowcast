@@ -1,0 +1,23 @@
+# Secrets : jamais commités
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Données lourdes (non republiées : conditions d'utilisation des sources)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+mlruns/
+*.parquet
+
+# Divers
+.ipynb_checkpoints/
+.DS_Store
