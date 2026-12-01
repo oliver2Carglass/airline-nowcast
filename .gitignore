@@ -21,3 +21,6 @@ mlruns/
 # Divers
 .ipynb_checkpoints/
 .DS_Store
+
+# Liste de tâches personnelle (non versionnée)
+TODO.md
