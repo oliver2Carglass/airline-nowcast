@@ -16,3 +16,7 @@ format:
 
 run:
 	uvicorn airline_nowcast.api.main:app --reload
+
+uptdep:
+	python -m pip install --upgrade --upgrade-strategy eager -e ".[dev]"
+	pytest
