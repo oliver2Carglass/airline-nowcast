@@ -1,0 +1,14 @@
+from sqlmodel import Field, SQLModel
+
+
+class Airline(SQLModel, table=True):
+    __tablename__ = "airlines"
+
+    id: int | None = Field(default=None, primary_key=True)
+    icao: str = Field(index=True, unique=True)
+    iata: str | None = None
+    name: str
+    country: str | None = None
+    group_name: str | None = None
+    business_model: str | None = None  # low_cost, network, regional, cargo
+    ticker: str | None = Field(default=None, index=True)

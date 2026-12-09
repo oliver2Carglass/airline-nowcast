@@ -30,7 +30,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-airline}:${POSTGRES_PASSWORD:-airline}@db:5432/${POSTGRES_DB:-airline}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-airline}:${POSTGRES_PASSWORD:-airline}@db:5432/${POSTGRES_DB:-airline}
     ports:
       - "8000:8000"
     healthcheck:
