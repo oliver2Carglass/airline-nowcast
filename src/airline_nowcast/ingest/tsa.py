@@ -1,6 +1,10 @@
 from io import StringIO
 
 import pandas as pd
+from sqlalchemy.dialects.postgresql import insert
+from sqlmodel import Session
+
+from airline_nowcast.db.models import TsaDaily
 
 
 def parse_page(html: str) -> pd.DataFrame:
@@ -18,3 +22,18 @@ def parse_page(html: str) -> pd.DataFrame:
         }
     )
     return out.sort_values("date").drop_duplicates("date").reset_index(drop=True)
+
+
+def save(df: pd.DataFrame, session: Session) -> int:
+    """Enregistre les lignes en base ; met à jour les dates déjà présentes."""
+    rows = df.to_dict("records")
+    if not rows:
+        return 0
+    stmt = insert(TsaDaily.__table__).values(rows)
+    stmt = stmt.on_conflict_do_update(
+        index_elements=["date"],
+        set_={"passengers": stmt.excluded.passengers},
+    )
+    session.execute(stmt)
+    session.commit()
+    return len(rows)
