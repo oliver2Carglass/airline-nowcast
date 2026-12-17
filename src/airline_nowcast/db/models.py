@@ -21,3 +21,11 @@ class TsaDaily(SQLModel, table=True):
 
     date: dt.date = Field(primary_key=True)
     passengers: int
+
+
+class FuelPrice(SQLModel, table=True):
+    __tablename__ = "fuel_prices"
+
+    date: dt.date = Field(primary_key=True)
+    series: str = Field(primary_key=True)
+    value: float
